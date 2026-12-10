@@ -8,7 +8,7 @@
 
 4、构建成功后，可在构建日志中找到对应包路径
 
-5、将构建成功的包上传到要部署的服务器，选择jdk11启动项目 java -Xlog:gc*=info,gc+heap=debug:file=/home/gc-%t.log -jar demo_test-0.0.1-SNAPSHOT.jar 启动项目 
+5、将构建成功的包上传到要部署的服务器，选择jdk11启动项目 java -Xlog:gc*=info,gc+heap=debug:file=/home/gc-%t.log -jar java_perf_test-0.0.1-SNAPSHOT.jar 启动项目 
 
 ## linux构建指导 
 
@@ -18,7 +18,7 @@
 
 4、构建成功后，可在构建日志中找到对应包路径 
 
-5、选择jdk11启动项目 java -Xlog:gc*=info,gc+heap=debug:file=/home/gc-%t.log -jar demo_test-0.0.1-SNAPSHOT.jar 启动项目 
+5、选择jdk11启动项目 java -Xlog:gc*=info,gc+heap=debug:file=/home/gc-%t.log -jar java_perf_test-0.0.1-SNAPSHOT.jar 启动项目 
 
 ## 项目启动成功后，调用如下链接触发日志：
 

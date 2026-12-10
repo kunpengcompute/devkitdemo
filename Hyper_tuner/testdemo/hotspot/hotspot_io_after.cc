@@ -36,6 +36,14 @@ pair<char*, size_t> map_file_to_buffer(const string& filename, int& fd) {
         return {nullptr, 0};
     }
 
+    // mmap 为惰性映射，此处逐页首次访问，令数据在读取阶段真正可用
+    long page = sysconf(_SC_PAGESIZE);
+    volatile char sink = 0;
+    for (size_t i = 0; i < file_size; i += page) {
+        sink ^= static_cast<char*>(addr)[i];
+    }
+    (void)sink;
+
     return {static_cast<char*>(addr), file_size};
 }
 
