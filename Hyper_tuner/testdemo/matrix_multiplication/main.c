@@ -44,6 +44,11 @@ int main(int argc, char** argv)
         }
     }
 
+    if (n < BLOCK_SIZE_I || n < BLOCK_SIZE_J || n < BLOCK_SIZE_K) {
+        printf("n must be at least the block size (%d) for the blocked implementations\n", BLOCK_SIZE_I);
+        return EXIT_FAILURE;
+    }
+
     if (argc >= 3) {
         mult_case = strtoul(argv[2], NULL, 0);
     }

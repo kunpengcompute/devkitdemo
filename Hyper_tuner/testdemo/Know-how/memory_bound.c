@@ -10,11 +10,11 @@ void MemoryBoundBench(Point *pointA, double *ret, int n)
         return;
     }
     
-    int i, j;
+    int i;
     #pragma omp parallel for
     for (i = 0; i < n; i++) {
         ret[i] = 0.0;
-        for (j = 0; j < n; j++) {
+        for (int j = 0; j < n; j++) {
             ret[i] += pointA[i].x + pointA[j].y;
         }
     }
@@ -26,12 +26,16 @@ void MemoryBoundBench_OPT(Point *pointA, double *ret, int n)
         return;
     }
     
-    int i, j, k;
+    int i, k;
     for (k = 0; k< n; k += BLOCK_SIZE) {
+        /* 最后一块可能不足 BLOCK_SIZE，限制实际访问宽度，避免越界 */
+        int block = (n - k < BLOCK_SIZE) ? (n - k) : BLOCK_SIZE;
         #pragma omp parallel for
         for (i = 0; i < n; i++) {
-            ret[i] = 0.0;
-            for (j = 0; j < BLOCK_SIZE; j++) {
+            if (k == 0) {
+                ret[i] = 0.0;
+            }
+            for (int j = 0; j < block; j++) {
                 ret[i] += pointA[i].x + pointA[j + k].y;
             }
         }
