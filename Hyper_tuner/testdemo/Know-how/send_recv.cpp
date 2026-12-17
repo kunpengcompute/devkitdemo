@@ -70,13 +70,11 @@ int main(int argc, char* argv[])
             for (int from_rank = 1; from_rank != world_size; ++from_rank) {
                 sleep(TASK_TIME);
                 ierr = MPI_Recv(&number, recv_len, MPI_INT, from_rank, tag, MPI_COMM_WORLD, &status);
-                //ierr = MPI_Irecv(&number, recv_len, MPI_INT, from_rank, tag, MPI_COMM_WORLD, &request);
                 assert(ierr == MPI_SUCCESS);
-                printf("Processor %d received number from process %d, status.MPI_SOURCE:%d, status_MPI_TAG:%d, status.MPI_ERROR:%d.\n",
-                world_rank, from_rank, status.MPI_SOURCE, status.MPI_TAG, status.MPI_ERROR);
-                
+                printf("Processor %d received number from process %d, status.MPI_SOURCE:%d, status_MPI_TAG:%d.\n",
+                world_rank, from_rank, status.MPI_SOURCE, status.MPI_TAG);
+
                 ierr = MPI_Send(&number, send_len, MPI_INT, from_rank, tag, MPI_COMM_WORLD);
-                //ierr = MPI_Isend(&number, send_len, MPI_INT, from_rank, tag, MPI_COMM_WORLD, &request);
                 assert(ierr == MPI_SUCCESS);
                 printf("Process %d send number tag %d to process %d\n", world_rank, tag, from_rank);
             }
@@ -88,19 +86,22 @@ int main(int argc, char* argv[])
             ierr = MPI_Send(&number, send_len, MPI_INT, to_rank, tag, MPI_COMM_WORLD);
             //ierr = MPI_Isend(&number, send_len, MPI_INT, to_rank, tag, MPI_COMM_WORLD, &request);
             assert(ierr == MPI_SUCCESS);
-            printf("Process %d send number tag %d to process %d\n", world_rank, tag, to_rank);
+            printf("Process %d started sending number tag %d to process %d\n", world_rank, tag, to_rank);
             print_list(number, send_len > 10 ? 10 : send_len);
-            //ierr = MPI_Irecv(&number, recv_len, MPI_INT, to_rank, tag, MPI_COMM_WORLD, &request);
-            //assert(ierr == MPI_SUCCESS);
             if (loop_count == 0) {
                 sleep(LONG_TASK_TIME);
             }
-            
+
+            //ierr = MPI_Wait(&request, MPI_STATUS_IGNORE);
+            //assert(ierr == MPI_SUCCESS);
             ierr = MPI_Recv(&number, recv_len, MPI_INT, to_rank, tag, MPI_COMM_WORLD, &status);
-            //ierr = MPI_Wait(&request, &status);
+            //ierr = MPI_Irecv(&number, recv_len, MPI_INT, to_rank, tag, MPI_COMM_WORLD, &request);
             assert(ierr == MPI_SUCCESS);
-            printf("Processor %d received number from process %d, status.MPI_SOURCE:%d, status_MPI_TAG:%d, status.MPI_ERROR:%d.\n",
-            world_rank, to_rank, status.MPI_SOURCE, status.MPI_TAG, status.MPI_ERROR);
+
+            //ierr = MPI_Wait(&request, &status);
+            //assert(ierr == MPI_SUCCESS);
+            printf("Processor %d received number from process %d, status.MPI_SOURCE:%d, status_MPI_TAG:%d.\n",
+            world_rank, to_rank, status.MPI_SOURCE, status.MPI_TAG);
         }
     }
     MPI_Finalize();
